@@ -4,12 +4,28 @@ use crate::size::Size;
 
 pub(crate) struct Box {
     id: BoxId,
+
     position: Position,
     size: Size,
+
+    parent: Option<BoxId>,
+    children: Vec<BoxId>,
 }
 
 impl Box {
-    pub(crate) fn new(id: BoxId, position: Position, size: Size) -> Self {
-        Self { id, position, size }
+    pub(crate) fn new(
+        id: BoxId,
+        position: Position,
+        size: Size,
+        parent: Option<BoxId>,
+        children: impl Into<Vec<BoxId>>,
+    ) -> Self {
+        Self {
+            id,
+            position,
+            size,
+            parent,
+            children: children.into(),
+        }
     }
 }

@@ -1,3 +1,4 @@
+#[derive(Clone)]
 pub(crate) struct BoxId(usize);
 
 impl BoxId {
