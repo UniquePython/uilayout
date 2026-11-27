@@ -9,7 +9,7 @@ pub(crate) struct Container {
 }
 
 impl Container {
-    fn new(
+    pub(crate) fn new(
         name: &'static str,
         size: Size,
         direction: Direction,
@@ -21,5 +21,13 @@ impl Container {
             direction,
             children: children.into(),
         }
+    }
+
+    pub(crate) fn name(&self) -> &'static str {
+        self.name
+    }
+
+    pub(crate) fn size(&self) -> Size {
+        self.size
     }
 }

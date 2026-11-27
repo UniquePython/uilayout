@@ -1,5 +1,6 @@
 use crate::sizekind::SizeKind;
 
+#[derive(Debug, Clone, Copy)]
 pub(crate) struct Size {
     width: SizeKind,
     height: SizeKind,
@@ -15,5 +16,13 @@ impl Size {
 
     pub(crate) fn grow() -> Self {
         Self::new(SizeKind::Grow, SizeKind::Grow)
+    }
+
+    pub(crate) fn width(&self) -> SizeKind {
+        self.width
+    }
+
+    pub(crate) fn height(&self) -> SizeKind {
+        self.height
     }
 }
