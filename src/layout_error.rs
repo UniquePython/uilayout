@@ -4,9 +4,9 @@ use crate::direction::Direction;
 
 #[derive(Debug)]
 pub(crate) enum LayoutError {
-    NonConstantRoot(String),
+    NonConstantRoot(&'static str),
     ChildOverflowsParent {
-        name: String,
+        name: &'static str,
         /// The axis along which the children don't fit.
         direction: Direction,
         required: usize,
