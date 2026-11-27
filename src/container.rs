@@ -1,19 +1,19 @@
 use crate::direction::Direction;
 use crate::size::Size;
 
-pub(crate) struct Box {
+pub(crate) struct Container {
     name: &'static str,
     size: Size,
     direction: Direction,
-    children: Vec<Box>,
+    children: Vec<Container>,
 }
 
-impl Box {
+impl Container {
     fn new(
         name: &'static str,
         size: Size,
         direction: Direction,
-        children: impl Into<Vec<Box>>,
+        children: impl Into<Vec<Container>>,
     ) -> Self {
         Self {
             name,
