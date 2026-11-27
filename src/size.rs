@@ -6,7 +6,14 @@ pub(crate) struct Size {
 }
 
 impl Size {
-    pub(crate) fn new(width: SizeKind, height: SizeKind) -> Self {
-        Self { width, height }
+    pub(crate) fn new(width: impl Into<SizeKind>, height: impl Into<SizeKind>) -> Self {
+        Self {
+            width: width.into(),
+            height: height.into(),
+        }
+    }
+
+    pub(crate) fn grow() -> Self {
+        Self::new(SizeKind::Grow, SizeKind::Grow)
     }
 }
