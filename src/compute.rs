@@ -15,22 +15,26 @@ fn resolve_dimension(required: SizeKind, available: usize) -> Result<usize, (usi
     }
 }
 
-fn calculate_requirements(required: &[SizeKind]) -> (usize, usize) {
+fn calculate_requirements(required: &[SizeKind]) -> Result<(usize, usize), LayoutError> {
     let mut used = 0usize;
     let mut grow_count = 0usize;
 
     for sizekind in required {
         match sizekind {
             SizeKind::Constant(n) => {
-                used = used.checked_add(*n).expect("Size overflow");
+                used = used
+                    .checked_add(*n)
+                    .ok_or(LayoutError::ArithmeticOverflow("summing constant sizes"))?;
             }
             SizeKind::Grow => {
-                grow_count = grow_count.checked_add(1).expect("Grow count overflow");
+                grow_count = grow_count
+                    .checked_add(1)
+                    .ok_or(LayoutError::ArithmeticOverflow("counting grow children"))?;
             }
         }
     }
 
-    (used, grow_count)
+    Ok((used, grow_count))
 }
 
 fn distribute_space(
@@ -51,7 +55,11 @@ fn distribute_space(
         match sizekind {
             SizeKind::Constant(n) => distributed.push(*n),
             SizeKind::Grow => {
-                grows_seen = grows_seen.checked_add(1).expect("Grow count overflow");
+                grows_seen = grows_seen
+                    .checked_add(1)
+                    .ok_or(LayoutError::ArithmeticOverflow(
+                        "counting grow children seen",
+                    ))?;
 
                 let size = if grows_seen == grow_count {
                     share + remainder
@@ -68,16 +76,24 @@ fn distribute_space(
 }
 
 fn distribute_main_axis(
+    name: &'static str,
+    axis: Axis,
     available: usize,
     required: &[SizeKind],
 ) -> Result<Vec<usize>, LayoutError> {
-    let (used, grow_count) = calculate_requirements(required);
+    let (used, grow_count) = calculate_requirements(required)?;
 
-    let leftover = available.checked_sub(used).expect("Insufficient space");
+    let leftover = available
+        .checked_sub(used)
+        .ok_or(LayoutError::ChildrenOverflow {
+            name,
+            axis,
+            required: used,
+            available,
+        })?;
 
     distribute_space(required, leftover, grow_count)
 }
-
 
 fn compute_container(
     container: &Container,
@@ -122,8 +138,14 @@ fn compute_container(
 
     let main_available = if is_horizontal { width } else { height };
     let cross_available = if is_horizontal { height } else { width };
+    let main_axis = if is_horizontal {
+        Axis::Width
+    } else {
+        Axis::Height
+    };
 
-    let main_resolved: Vec<usize> = distribute_main_axis(main_available, &main_sizes)?;
+    let main_resolved: Vec<usize> =
+        distribute_main_axis(container.name(), main_axis, main_available, &main_sizes)?;
 
     let mut offset: usize = 0;
     let mut children_layouts: Vec<Layout> = Vec::with_capacity(container.children().len());
@@ -156,13 +178,19 @@ fn compute_container(
 
         let child_origin = if is_horizontal {
             Position::new(
-                origin.x().checked_add(offset).expect("Position overflow"),
+                origin
+                    .x()
+                    .checked_add(offset)
+                    .ok_or(LayoutError::ArithmeticOverflow("accumulating x position"))?,
                 origin.y(),
             )
         } else {
             Position::new(
                 origin.x(),
-                origin.y().checked_add(offset).expect("Position overflow"),
+                origin
+                    .y()
+                    .checked_add(offset)
+                    .ok_or(LayoutError::ArithmeticOverflow("accumulating y position"))?,
             )
         };
 
@@ -176,7 +204,9 @@ fn compute_container(
 
         offset = offset
             .checked_add(resolved_main_size)
-            .expect("Offset overflow");
+            .ok_or(LayoutError::ArithmeticOverflow(
+                "accumulating main axis offset",
+            ))?;
     }
 
     Ok(Layout::new(origin, computed_size, children_layouts))

@@ -11,6 +11,13 @@ pub(crate) enum LayoutError {
         required: usize,
         available: usize,
     },
+    ChildrenOverflow {
+        name: &'static str,
+        axis: Axis,
+        required: usize,
+        available: usize,
+    },
+    ArithmeticOverflow(&'static str),
 }
 
 impl fmt::Display for LayoutError {
@@ -29,6 +36,20 @@ impl fmt::Display for LayoutError {
                     f,
                     "{name} requires {required} units of {axis}, but only {available} are available"
                 )
+            }
+            LayoutError::ChildrenOverflow {
+                name,
+                axis,
+                required,
+                available,
+            } => {
+                write!(
+                    f,
+                    "{name}'s children require {required} units of {axis} combined, but only {available} are available"
+                )
+            }
+            LayoutError::ArithmeticOverflow(context) => {
+                write!(f, "arithmetic overflow while computing layout: {context}")
             }
         }
     }
