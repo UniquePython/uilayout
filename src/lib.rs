@@ -9,6 +9,7 @@ mod draw_command;
 mod layout;
 mod layout_error;
 mod position;
+mod scene;
 mod size;
 mod sizekind;
 mod style;

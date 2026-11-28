@@ -217,14 +217,6 @@ fn compute_container(
     ))
 }
 
-pub(crate) fn compute(root: &Container) -> Result<Layout, LayoutError> {
-    let SizeKind::Constant(width) = root.size().width() else {
-        return Err(LayoutError::NonConstantRoot(root.name()));
-    };
-
-    let SizeKind::Constant(height) = root.size().height() else {
-        return Err(LayoutError::NonConstantRoot(root.name()));
-    };
-
-    compute_container(root, ComputedSize::new(width, height), Position::new(0, 0))
+pub(crate) fn compute(root: &Container, viewport: ComputedSize) -> Result<Layout, LayoutError> {
+    compute_container(root, viewport, Position::new(0, 0))
 }
