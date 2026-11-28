@@ -30,4 +30,12 @@ impl Container {
     pub(crate) fn size(&self) -> Size {
         self.size
     }
+
+    pub(crate) fn direction(&self) -> Direction {
+        self.direction
+    }
+
+    pub(crate) fn children(&self) -> &[Container] {
+        self.children.as_slice()
+    }
 }

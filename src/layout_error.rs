@@ -1,8 +1,16 @@
 use std::fmt;
 
+use crate::axis::Axis;
+
 #[derive(Debug)]
 pub(crate) enum LayoutError {
     NonConstantRoot(&'static str),
+    Overflow {
+        name: &'static str,
+        axis: Axis,
+        required: usize,
+        available: usize,
+    },
 }
 
 impl fmt::Display for LayoutError {
@@ -10,6 +18,17 @@ impl fmt::Display for LayoutError {
         match self {
             LayoutError::NonConstantRoot(name) => {
                 write!(f, "{name} (root) does not have constant width and height")
+            }
+            LayoutError::Overflow {
+                name,
+                axis,
+                required,
+                available,
+            } => {
+                write!(
+                    f,
+                    "{name} requires {required} units of {axis}, but only {available} are available"
+                )
             }
         }
     }
