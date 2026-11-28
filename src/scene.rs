@@ -5,28 +5,28 @@ use crate::draw::generate_draw_commands;
 use crate::draw_command::DrawCommand;
 use crate::layout_error::LayoutError;
 
-pub(crate) struct Scene {
+pub struct Scene {
     viewport: ComputedSize,
     root: Option<Container>,
 }
 
 impl Scene {
-    pub(crate) const fn new(width: usize, height: usize) -> Self {
+    pub const fn new(width: usize, height: usize) -> Self {
         Self {
             viewport: ComputedSize::new(width, height),
             root: None,
         }
     }
 
-    pub(crate) const fn resize(&mut self, width: usize, height: usize) {
+    pub const fn resize(&mut self, width: usize, height: usize) {
         self.viewport = ComputedSize::new(width, height);
     }
 
-    pub(crate) fn declare(&mut self, root: Container) {
+    pub fn declare(&mut self, root: Container) {
         self.root = Some(root);
     }
 
-    pub(crate) fn commands(&self) -> Result<Vec<DrawCommand>, LayoutError> {
+    pub fn commands(&self) -> Result<Vec<DrawCommand>, LayoutError> {
         match &self.root {
             None => Ok(Vec::new()),
             Some(root) => {

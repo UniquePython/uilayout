@@ -1,6 +1,6 @@
 use crate::color::Color;
 
-pub(crate) enum DrawCommand {
+pub enum DrawCommand {
     Rect {
         x: usize,
         y: usize,

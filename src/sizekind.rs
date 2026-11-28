@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, Copy)]
-pub(crate) enum SizeKind {
+pub enum SizeKind {
     Constant(usize),
     Grow,
 }

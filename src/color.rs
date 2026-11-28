@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, Copy, Default)]
-pub(crate) struct Color {
+pub struct Color {
     r: u8,
     g: u8,
     b: u8,
@@ -7,7 +7,23 @@ pub(crate) struct Color {
 }
 
 impl Color {
-    pub(crate) const fn new(r: u8, g: u8, b: u8, a: u8) -> Self {
+    pub const fn new(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self { r, g, b, a }
+    }
+
+    pub const fn r(&self) -> u8 {
+        self.r
+    }
+
+    pub const fn g(&self) -> u8 {
+        self.g
+    }
+
+    pub const fn b(&self) -> u8 {
+        self.b
+    }
+
+    pub const fn a(&self) -> u8 {
+        self.a
     }
 }

@@ -1,7 +1,7 @@
 use std::fmt;
 
 #[derive(Debug, Clone, Copy)]
-pub(crate) enum Axis {
+pub enum Axis {
     Width,
     Height,
 }

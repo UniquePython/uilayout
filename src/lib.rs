@@ -13,3 +13,14 @@ mod scene;
 mod size;
 mod sizekind;
 mod style;
+
+pub use axis::Axis;
+pub use color::Color;
+pub use container::Container;
+pub use direction::Direction;
+pub use draw_command::DrawCommand;
+pub use layout_error::LayoutError;
+pub use scene::Scene;
+pub use size::Size;
+pub use sizekind::SizeKind;
+pub use style::Style;

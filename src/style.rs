@@ -1,12 +1,12 @@
 use crate::color::Color;
 
 #[derive(Debug, Clone, Copy, Default)]
-pub(crate) struct Style {
+pub struct Style {
     background_color: Color,
 }
 
 impl Style {
-    pub(crate) const fn new(background_color: Color) -> Self {
+    pub const fn new(background_color: Color) -> Self {
         Self { background_color }
     }
 

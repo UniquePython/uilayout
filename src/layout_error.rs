@@ -3,7 +3,7 @@ use std::fmt;
 use crate::axis::Axis;
 
 #[derive(Debug)]
-pub(crate) enum LayoutError {
+pub enum LayoutError {
     Overflow {
         name: &'static str,
         axis: Axis,

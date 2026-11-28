@@ -1,20 +1,20 @@
 use crate::sizekind::SizeKind;
 
 #[derive(Debug, Clone, Copy)]
-pub(crate) struct Size {
+pub struct Size {
     width: SizeKind,
     height: SizeKind,
 }
 
 impl Size {
-    pub(crate) fn new(width: impl Into<SizeKind>, height: impl Into<SizeKind>) -> Self {
+    pub fn new(width: impl Into<SizeKind>, height: impl Into<SizeKind>) -> Self {
         Self {
             width: width.into(),
             height: height.into(),
         }
     }
 
-    pub(crate) fn grow() -> Self {
+    pub fn grow() -> Self {
         Self::new(SizeKind::Grow, SizeKind::Grow)
     }
 

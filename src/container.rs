@@ -2,7 +2,7 @@ use crate::direction::Direction;
 use crate::size::Size;
 use crate::style::Style;
 
-pub(crate) struct Container {
+pub struct Container {
     name: &'static str,
     style: Style,
 
@@ -12,7 +12,7 @@ pub(crate) struct Container {
 }
 
 impl Container {
-    pub(crate) fn new(
+    pub fn new(
         name: &'static str,
         style: Style,
         size: Size,
