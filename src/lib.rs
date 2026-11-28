@@ -8,6 +8,7 @@ mod container;
 mod direction;
 mod draw;
 mod draw_command;
+mod framebuffer;
 mod layout;
 mod layout_error;
 mod position;
@@ -21,8 +22,16 @@ pub use color::Color;
 pub use container::Container;
 pub use direction::Direction;
 pub use draw_command::DrawCommand;
+pub use framebuffer::Framebuffer;
 pub use layout_error::LayoutError;
 pub use scene::Scene;
 pub use size::Size;
 pub use sizekind::SizeKind;
 pub use style::Style;
+
+pub mod prelude {
+    pub use crate::{
+        Axis, Color, Container, Direction, DrawCommand, Framebuffer, LayoutError, Scene, Size,
+        SizeKind, Style,
+    };
+}
