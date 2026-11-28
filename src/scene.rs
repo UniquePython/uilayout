@@ -5,6 +5,7 @@ use crate::draw::generate_draw_commands;
 use crate::draw_command::DrawCommand;
 use crate::layout_error::LayoutError;
 
+#[derive(Debug)]
 pub struct Scene {
     viewport: ComputedSize,
     root: Option<Container>,

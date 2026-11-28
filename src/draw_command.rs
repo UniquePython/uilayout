@@ -1,5 +1,6 @@
 use crate::color::Color;
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DrawCommand {
     Rect {
         x: usize,

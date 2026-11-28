@@ -2,6 +2,7 @@ use crate::direction::Direction;
 use crate::size::Size;
 use crate::style::Style;
 
+#[derive(Debug, Clone)]
 pub struct Container {
     name: &'static str,
     style: Style,
