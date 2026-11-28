@@ -1,10 +1,12 @@
+use std::borrow::Cow;
+
 use crate::direction::Direction;
 use crate::size::Size;
 use crate::style::Style;
 
 #[derive(Debug, Clone)]
 pub struct Container {
-    name: &'static str,
+    name: Cow<'static, str>,
     style: Style,
 
     size: Size,
@@ -14,14 +16,14 @@ pub struct Container {
 
 impl Container {
     pub fn new(
-        name: &'static str,
+        name: impl Into<Cow<'static, str>>,
         style: Style,
         size: Size,
         direction: Direction,
         children: impl Into<Vec<Container>>,
     ) -> Self {
         Self {
-            name,
+            name: name.into(),
             style,
             size,
             direction,
@@ -29,8 +31,8 @@ impl Container {
         }
     }
 
-    pub(crate) const fn name(&self) -> &'static str {
-        self.name
+    pub(crate) const fn name(&self) -> &Cow<'static, str> {
+        &self.name
     }
 
     pub(crate) const fn style(&self) -> Style {

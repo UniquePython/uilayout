@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 use crate::axis::Axis;
 use crate::computed_size::ComputedSize;
 use crate::container::Container;
@@ -22,14 +24,16 @@ fn calculate_requirements(required: &[SizeKind]) -> Result<(usize, usize), Layou
     for sizekind in required {
         match sizekind {
             SizeKind::Constant(n) => {
-                used = used
-                    .checked_add(*n)
-                    .ok_or(LayoutError::ArithmeticOverflow("summing constant sizes"))?;
+                used = used.checked_add(*n).ok_or(LayoutError::ArithmeticOverflow(
+                    "summing constant sizes".into(),
+                ))?;
             }
             SizeKind::Grow => {
                 grow_count = grow_count
                     .checked_add(1)
-                    .ok_or(LayoutError::ArithmeticOverflow("counting grow children"))?;
+                    .ok_or(LayoutError::ArithmeticOverflow(
+                        "counting grow children".into(),
+                    ))?;
             }
         }
     }
@@ -58,7 +62,7 @@ fn distribute_space(
                 grows_seen = grows_seen
                     .checked_add(1)
                     .ok_or(LayoutError::ArithmeticOverflow(
-                        "counting grow children seen",
+                        "counting grow children seen".into(),
                     ))?;
 
                 let size = if grows_seen == grow_count {
@@ -76,7 +80,7 @@ fn distribute_space(
 }
 
 fn distribute_main_axis(
-    name: &'static str,
+    name: &Cow<'static, str>,
     axis: Axis,
     available: usize,
     required: &[SizeKind],
@@ -86,7 +90,7 @@ fn distribute_main_axis(
     let leftover = available
         .checked_sub(used)
         .ok_or(LayoutError::ChildrenOverflow {
-            name,
+            name: name.clone(),
             axis,
             required: used,
             available,
@@ -102,7 +106,7 @@ fn compute_container(
 ) -> Result<Layout, LayoutError> {
     let width = resolve_dimension(container.size().width(), available.width()).map_err(
         |(required, available)| LayoutError::Overflow {
-            name: container.name(),
+            name: container.name().clone(),
             axis: Axis::Width,
             required,
             available,
@@ -111,7 +115,7 @@ fn compute_container(
 
     let height = resolve_dimension(container.size().height(), available.height()).map_err(
         |(required, available)| LayoutError::Overflow {
-            name: container.name(),
+            name: container.name().clone(),
             axis: Axis::Height,
             required,
             available,
@@ -156,14 +160,14 @@ fn compute_container(
         let resolved_cross_size = match container.direction() {
             Direction::Horizontal => resolve_dimension(child.size().height(), cross_available)
                 .map_err(|(required, available)| LayoutError::Overflow {
-                    name: child.name(),
+                    name: child.name().clone(),
                     axis: Axis::Height,
                     required,
                     available,
                 })?,
             Direction::Vertical => resolve_dimension(child.size().width(), cross_available)
                 .map_err(|(required, available)| LayoutError::Overflow {
-                    name: child.name(),
+                    name: child.name().clone(),
                     axis: Axis::Width,
                     required,
                     available,
@@ -181,7 +185,9 @@ fn compute_container(
                 origin
                     .x()
                     .checked_add(offset)
-                    .ok_or(LayoutError::ArithmeticOverflow("accumulating x position"))?,
+                    .ok_or(LayoutError::ArithmeticOverflow(
+                        "accumulating x position".into(),
+                    ))?,
                 origin.y(),
             )
         } else {
@@ -190,7 +196,9 @@ fn compute_container(
                 origin
                     .y()
                     .checked_add(offset)
-                    .ok_or(LayoutError::ArithmeticOverflow("accumulating y position"))?,
+                    .ok_or(LayoutError::ArithmeticOverflow(
+                        "accumulating y position".into(),
+                    ))?,
             )
         };
 
@@ -205,7 +213,7 @@ fn compute_container(
         offset = offset
             .checked_add(resolved_main_size)
             .ok_or(LayoutError::ArithmeticOverflow(
-                "accumulating main axis offset",
+                "accumulating main axis offset".into(),
             ))?;
     }
 

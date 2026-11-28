@@ -1,4 +1,4 @@
-use std::fmt;
+use std::{borrow::Cow, fmt};
 
 use crate::axis::Axis;
 
@@ -7,20 +7,20 @@ use crate::axis::Axis;
 pub enum LayoutError {
     #[non_exhaustive]
     Overflow {
-        name: &'static str,
+        name: Cow<'static, str>,
         axis: Axis,
         required: usize,
         available: usize,
     },
     #[non_exhaustive]
     ChildrenOverflow {
-        name: &'static str,
+        name: Cow<'static, str>,
         axis: Axis,
         required: usize,
         available: usize,
     },
     #[non_exhaustive]
-    ArithmeticOverflow(&'static str),
+    ArithmeticOverflow(Cow<'static, str>),
 }
 
 impl fmt::Display for LayoutError {
