@@ -12,3 +12,7 @@ categories = ["gui"]
 
 [lints.rust]
 unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+missing_docs_in_private_items = "warn"
