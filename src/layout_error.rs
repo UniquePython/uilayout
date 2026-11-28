@@ -3,19 +3,23 @@ use std::fmt;
 use crate::axis::Axis;
 
 #[derive(Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum LayoutError {
+    #[non_exhaustive]
     Overflow {
         name: &'static str,
         axis: Axis,
         required: usize,
         available: usize,
     },
+    #[non_exhaustive]
     ChildrenOverflow {
         name: &'static str,
         axis: Axis,
         required: usize,
         available: usize,
     },
+    #[non_exhaustive]
     ArithmeticOverflow(&'static str),
 }
 
