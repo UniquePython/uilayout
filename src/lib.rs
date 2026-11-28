@@ -143,3 +143,7 @@ pub mod prelude {
         SizeKind, Style,
     };
 }
+
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
