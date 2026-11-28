@@ -1,4 +1,5 @@
 mod axis;
+mod color;
 mod compute;
 mod computed_size;
 mod container;
