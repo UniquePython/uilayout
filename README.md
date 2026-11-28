@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE-MIT)
 [![MSRV: 1.87](https://img.shields.io/badge/rustc-1.87+-orange.svg)](https://www.rust-lang.org)
+[![Crates.io](https://img.shields.io/crates/v/uilayout.svg)](https://crates.io/crates/uilayout)
+[![Docs.rs](https://img.shields.io/docsrs/uilayout)](https://docs.rs/uilayout)
 
 A small layout engine that turns a tree of containers into draw commands.
 
