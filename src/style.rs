@@ -6,11 +6,11 @@ pub(crate) struct Style {
 }
 
 impl Style {
-    pub(crate) fn new(background_color: Color) -> Self {
+    pub(crate) const fn new(background_color: Color) -> Self {
         Self { background_color }
     }
 
-    pub(crate) fn background_color(&self) -> Color {
+    pub(crate) const fn background_color(&self) -> Color {
         self.background_color
     }
 }

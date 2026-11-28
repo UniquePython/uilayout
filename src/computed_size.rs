@@ -5,15 +5,15 @@ pub(crate) struct ComputedSize {
 }
 
 impl ComputedSize {
-    pub(crate) fn new(width: usize, height: usize) -> Self {
+    pub(crate) const fn new(width: usize, height: usize) -> Self {
         Self { width, height }
     }
 
-    pub(crate) fn width(&self) -> usize {
+    pub(crate) const fn width(&self) -> usize {
         self.width
     }
 
-    pub(crate) fn height(&self) -> usize {
+    pub(crate) const fn height(&self) -> usize {
         self.height
     }
 }

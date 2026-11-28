@@ -18,11 +18,11 @@ impl Size {
         Self::new(SizeKind::Grow, SizeKind::Grow)
     }
 
-    pub(crate) fn width(&self) -> SizeKind {
+    pub(crate) const fn width(&self) -> SizeKind {
         self.width
     }
 
-    pub(crate) fn height(&self) -> SizeKind {
+    pub(crate) const fn height(&self) -> SizeKind {
         self.height
     }
 }

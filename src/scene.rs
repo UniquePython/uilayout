@@ -11,14 +11,14 @@ pub(crate) struct Scene {
 }
 
 impl Scene {
-    pub(crate) fn new(width: usize, height: usize) -> Self {
+    pub(crate) const fn new(width: usize, height: usize) -> Self {
         Self {
             viewport: ComputedSize::new(width, height),
             root: None,
         }
     }
 
-    pub(crate) fn resize(&mut self, width: usize, height: usize) {
+    pub(crate) const fn resize(&mut self, width: usize, height: usize) {
         self.viewport = ComputedSize::new(width, height);
     }
 

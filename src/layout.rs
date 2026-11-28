@@ -25,19 +25,19 @@ impl Layout {
         }
     }
 
-    pub(crate) fn style(&self) -> Style {
+    pub(crate) const fn style(&self) -> Style {
         self.style
     }
 
-    pub(crate) fn position(&self) -> Position {
+    pub(crate) const fn position(&self) -> Position {
         self.position
     }
 
-    pub(crate) fn size(&self) -> ComputedSize {
+    pub(crate) const fn size(&self) -> ComputedSize {
         self.size
     }
 
-    pub(crate) fn children(&self) -> &[Layout] {
+    pub(crate) const fn children(&self) -> &[Layout] {
         self.children.as_slice()
     }
 }

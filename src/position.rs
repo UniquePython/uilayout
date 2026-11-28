@@ -5,15 +5,15 @@ pub(crate) struct Position {
 }
 
 impl Position {
-    pub(crate) fn new(x: usize, y: usize) -> Self {
+    pub(crate) const fn new(x: usize, y: usize) -> Self {
         Self { x, y }
     }
 
-    pub(crate) fn x(&self) -> usize {
+    pub(crate) const fn x(&self) -> usize {
         self.x
     }
 
-    pub(crate) fn y(&self) -> usize {
+    pub(crate) const fn y(&self) -> usize {
         self.y
     }
 }

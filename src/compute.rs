@@ -7,7 +7,7 @@ use crate::layout_error::LayoutError;
 use crate::position::Position;
 use crate::sizekind::SizeKind;
 
-fn resolve_dimension(required: SizeKind, available: usize) -> Result<usize, (usize, usize)> {
+const fn resolve_dimension(required: SizeKind, available: usize) -> Result<usize, (usize, usize)> {
     match required {
         SizeKind::Constant(n) if n > available => Err((n, available)),
         SizeKind::Constant(n) => Ok(n),

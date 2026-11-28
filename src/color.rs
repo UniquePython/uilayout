@@ -7,7 +7,7 @@ pub(crate) struct Color {
 }
 
 impl Color {
-    pub(crate) fn new(r: u8, g: u8, b: u8, a: u8) -> Self {
+    pub(crate) const fn new(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self { r, g, b, a }
     }
 }

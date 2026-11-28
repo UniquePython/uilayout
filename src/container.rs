@@ -28,23 +28,23 @@ impl Container {
         }
     }
 
-    pub(crate) fn name(&self) -> &'static str {
+    pub(crate) const fn name(&self) -> &'static str {
         self.name
     }
 
-    pub(crate) fn style(&self) -> Style {
+    pub(crate) const fn style(&self) -> Style {
         self.style
     }
 
-    pub(crate) fn size(&self) -> Size {
+    pub(crate) const fn size(&self) -> Size {
         self.size
     }
 
-    pub(crate) fn direction(&self) -> Direction {
+    pub(crate) const fn direction(&self) -> Direction {
         self.direction
     }
 
-    pub(crate) fn children(&self) -> &[Container] {
+    pub(crate) const fn children(&self) -> &[Container] {
         self.children.as_slice()
     }
 }
