@@ -4,6 +4,7 @@ mod compute;
 mod computed_size;
 mod container;
 mod direction;
+mod draw_command;
 mod layout;
 mod layout_error;
 mod position;
