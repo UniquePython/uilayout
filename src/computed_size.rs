@@ -1,3 +1,4 @@
+#[derive(Debug, Clone, Copy)]
 pub(crate) struct ComputedSize {
     width: usize,
     height: usize,

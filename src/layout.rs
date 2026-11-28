@@ -2,6 +2,7 @@ use crate::computed_size::ComputedSize;
 use crate::position::Position;
 use crate::style::Style;
 
+#[derive(Debug, Clone)]
 pub(crate) struct Layout {
     style: Style,
     position: Position,
@@ -22,5 +23,21 @@ impl Layout {
             size,
             children: children.into(),
         }
+    }
+
+    pub(crate) fn style(&self) -> Style {
+        self.style
+    }
+
+    pub(crate) fn position(&self) -> Position {
+        self.position
+    }
+
+    pub(crate) fn size(&self) -> ComputedSize {
+        self.size
+    }
+
+    pub(crate) fn children(&self) -> &[Layout] {
+        self.children.as_slice()
     }
 }
