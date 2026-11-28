@@ -6,6 +6,7 @@ pub struct Style {
 }
 
 impl Style {
+    #[must_use]
     pub const fn new(background_color: Color) -> Self {
         Self { background_color }
     }

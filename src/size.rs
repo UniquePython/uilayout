@@ -7,6 +7,7 @@ pub struct Size {
 }
 
 impl Size {
+    #[must_use]
     pub fn new(width: impl Into<SizeKind>, height: impl Into<SizeKind>) -> Self {
         Self {
             width: width.into(),
@@ -14,6 +15,7 @@ impl Size {
         }
     }
 
+    #[must_use]
     pub fn grow() -> Self {
         Self::new(SizeKind::Grow, SizeKind::Grow)
     }

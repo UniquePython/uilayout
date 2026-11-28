@@ -15,6 +15,7 @@ pub struct Container {
 }
 
 impl Container {
+    #[must_use]
     pub fn new(
         name: impl Into<Cow<'static, str>>,
         style: Style,

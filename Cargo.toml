@@ -9,3 +9,6 @@ repository = "https://github.com/UniquePython/uilayout"
 readme = "README.md"
 keywords = ["layout", "ui", "gui", "flexbox", "tui"]
 categories = ["gui"]
+
+[lints.rust]
+unsafe_code = "forbid"

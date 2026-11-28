@@ -1,3 +1,5 @@
+#![deny(missing_debug_implementations)]
+
 mod axis;
 mod color;
 mod compute;
