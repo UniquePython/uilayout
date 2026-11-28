@@ -1,6 +1,6 @@
 use crate::color::Color;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Copy, Default)]
 pub(crate) struct Style {
     background_color: Color,
 }

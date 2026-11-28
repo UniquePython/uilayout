@@ -209,7 +209,12 @@ fn compute_container(
             ))?;
     }
 
-    Ok(Layout::new(origin, computed_size, children_layouts))
+    Ok(Layout::new(
+        container.style(),
+        origin,
+        computed_size,
+        children_layouts,
+    ))
 }
 
 pub(crate) fn compute(root: &Container) -> Result<Layout, LayoutError> {
