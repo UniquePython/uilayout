@@ -1,10 +1,13 @@
 //! The layout algorithm: resolves a container tree's requested sizes into
 //! concrete positions and sizes.
 //!
-//! Layout is a single top-down, depth-first pass. Each container is given the
-//! space available to it, resolves its own size against that space, then
-//! divides its main axis among its children and recurses into each of them in
-//! order. See [`Container`] for the user-facing description of the rules.
+//! Layout is a single top-down, depth-first pass. [`compute`] first resolves
+//! the root's own size against the viewport, which is the only place where
+//! the space on offer comes from outside the tree. [`layout_container`] then takes
+//! a container whose size is already known, divides its main axis among its
+//! children and recurses into each of them in order, handing every child its
+//! resolved size. See [`Container`] for the user-facing description of the
+//! rules.
 
 use std::borrow::Cow;
 
@@ -167,17 +170,19 @@ fn distribute_main_axis(
     distribute_space(required, leftover, grow_count)
 }
 
-/// Lays out a container and, recursively, everything inside it.
+/// Lays out a container whose size is already known, and, recursively,
+/// everything inside it.
 ///
-/// `available` is the space the container has been given, and `origin` is where
-/// its top-left corner goes, as an absolute position in the scene.
+/// `size` is the container's resolved width and height, and `origin` is where
+/// its top-left corner goes, as an absolute position in the scene. The caller
+/// is responsible for resolving the container's own requested size: [`compute`]
+/// does it for the root, and a parent does it for each of its children.
 ///
 /// The steps are:
 ///
-/// 1. Resolve the container's own width and height against `available`.
-/// 2. Resolve each child's size along the container's main axis with
+/// 1. Resolve each child's size along the container's main axis with
 ///    [`distribute_main_axis`].
-/// 3. Walk the children in order. For each one, resolve its size along the
+/// 2. Walk the children in order. For each one, resolve its size along the
 ///    cross axis against the container's cross size, place it at the current
 ///    offset along the main axis, lay it out recursively, and advance the
 ///    offset by the child's main-axis size.
@@ -187,19 +192,12 @@ fn distribute_main_axis(
 /// positions in the returned [`Layout`] are absolute, not relative to the
 /// parent.
 ///
-/// Note that a child is handed its already-resolved size as its `available`
-/// space. Resolving its own size against that therefore gives the same size
-/// back, so for anything but the root, step 1 never changes the result. The
-/// root is the only container whose `available` space comes from outside, the
-/// scene's viewport.
-///
 /// # Errors
 ///
-/// - [`LayoutError::Overflow`] if the container's own constant size doesn't
-///   fit in `available` (only possible for the root), or if a child's constant
-///   size across the main axis is larger than the container's cross size.
 /// - [`LayoutError::ChildrenOverflow`] if the children's constant sizes along
 ///   the main axis add up to more than the container's size.
+/// - [`LayoutError::Overflow`] if a child's constant size across the main axis
+///   is larger than the container's cross size.
 /// - [`LayoutError::ArithmeticOverflow`] if a calculation overflows `usize`.
 ///
 /// Only the first problem found is reported. A container's main-axis check
@@ -210,31 +208,11 @@ fn distribute_main_axis(
 ///
 /// This function calls itself once per child, so the call depth equals the
 /// depth of the tree.
-fn compute_container(
+fn layout_container(
     container: &Container,
-    available: ComputedSize,
+    size: ComputedSize,
     origin: Position,
 ) -> Result<Layout, LayoutError> {
-    let width = resolve_dimension(container.size().width(), available.width()).map_err(
-        |(required, available)| LayoutError::Overflow {
-            name: container.name().clone(),
-            axis: Axis::Width,
-            required,
-            available,
-        },
-    )?;
-
-    let height = resolve_dimension(container.size().height(), available.height()).map_err(
-        |(required, available)| LayoutError::Overflow {
-            name: container.name().clone(),
-            axis: Axis::Height,
-            required,
-            available,
-        },
-    )?;
-
-    let computed_size = ComputedSize::new(width, height);
-
     let main_axis = container.direction().main_axis();
     let cross_axis = main_axis.cross();
 
@@ -244,10 +222,10 @@ fn compute_container(
         .map(|child| child.size().along(main_axis))
         .collect();
 
-    let main_available = computed_size.along(main_axis);
-    let cross_available = computed_size.along(cross_axis);
+    let main_available = size.along(main_axis);
+    let cross_available = size.along(cross_axis);
 
-    let main_resolved =
+    let main_resolved: Vec<usize> =
         distribute_main_axis(container.name(), main_axis, main_available, &main_sizes)?;
 
     let mut offset: usize = 0;
@@ -266,7 +244,7 @@ fn compute_container(
 
         let child_origin = origin.advance(main_axis, offset)?;
 
-        let child_layout = compute_container(
+        let child_layout = layout_container(
             child,
             ComputedSize::from_axes(main_axis, resolved_main_size, resolved_cross_size),
             child_origin,
@@ -284,7 +262,7 @@ fn compute_container(
     Ok(Layout::new(
         container.style(),
         origin,
-        computed_size,
+        size,
         children_layouts,
     ))
 }
@@ -295,12 +273,39 @@ fn compute_container(
 /// `viewport`: a `Grow` root fills the viewport, and a constant root must fit
 /// inside it. The root is placed at `(0, 0)`.
 ///
+/// This is the only place where a container's own size is resolved against
+/// space that comes from outside the tree. Everything below the root is
+/// handled by [`layout_container`], which receives sizes that are already
+/// resolved.
+///
 /// Returns the computed layout of the whole tree, with absolute positions.
 ///
 /// # Errors
 ///
-/// See [`compute_container`]. If anything in the tree doesn't fit, no layout
-/// is returned.
+/// - [`LayoutError::Overflow`] if the root's constant width or height is
+///   larger than the viewport's. The width is checked first.
+/// - Anything [`layout_container`] can return, if something inside the tree doesn't
+///   fit.
+///
+/// If anything doesn't fit, no layout is returned.
 pub(crate) fn compute(root: &Container, viewport: ComputedSize) -> Result<Layout, LayoutError> {
-    compute_container(root, viewport, Position::new(0, 0))
+    let width = resolve_dimension(root.size().width(), viewport.width()).map_err(
+        |(required, available)| LayoutError::Overflow {
+            name: root.name().clone(),
+            axis: Axis::Width,
+            required,
+            available,
+        },
+    )?;
+
+    let height = resolve_dimension(root.size().height(), viewport.height()).map_err(
+        |(required, available)| LayoutError::Overflow {
+            name: root.name().clone(),
+            axis: Axis::Height,
+            required,
+            available,
+        },
+    )?;
+
+    layout_container(root, ComputedSize::new(width, height), Position::new(0, 0))
 }
