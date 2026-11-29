@@ -213,13 +213,13 @@ fn layout_container(
     size: ComputedSize,
     origin: Position,
 ) -> Result<Layout, LayoutError> {
-    let main_axis = container.direction().main_axis();
+    let main_axis = container.properties().direction().main_axis();
     let cross_axis = main_axis.cross();
 
     let main_sizes: Vec<SizeKind> = container
         .children()
         .iter()
-        .map(|child| child.size().along(main_axis))
+        .map(|child| child.properties().size().along(main_axis))
         .collect();
 
     let main_available = size.along(main_axis);
@@ -233,14 +233,13 @@ fn layout_container(
 
     for (child, &resolved_main_size) in container.children().iter().zip(&main_resolved) {
         let resolved_cross_size =
-            resolve_dimension(child.size().along(cross_axis), cross_available).map_err(
-                |(required, available)| LayoutError::Overflow {
+            resolve_dimension(child.properties().size().along(cross_axis), cross_available)
+                .map_err(|(required, available)| LayoutError::Overflow {
                     name: child.name().clone(),
                     axis: cross_axis,
                     required,
                     available,
-                },
-            )?;
+                })?;
 
         let child_origin = origin.advance(main_axis, offset)?;
 
@@ -289,7 +288,7 @@ fn layout_container(
 ///
 /// If anything doesn't fit, no layout is returned.
 pub(crate) fn compute(root: &Container, viewport: ComputedSize) -> Result<Layout, LayoutError> {
-    let width = resolve_dimension(root.size().width(), viewport.width()).map_err(
+    let width = resolve_dimension(root.properties().size().width(), viewport.width()).map_err(
         |(required, available)| LayoutError::Overflow {
             name: root.name().clone(),
             axis: Axis::Width,
@@ -298,7 +297,7 @@ pub(crate) fn compute(root: &Container, viewport: ComputedSize) -> Result<Layout
         },
     )?;
 
-    let height = resolve_dimension(root.size().height(), viewport.height()).map_err(
+    let height = resolve_dimension(root.properties().size().height(), viewport.height()).map_err(
         |(required, available)| LayoutError::Overflow {
             name: root.name().clone(),
             axis: Axis::Height,

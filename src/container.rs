@@ -3,8 +3,7 @@
 
 use std::borrow::Cow;
 
-use crate::direction::Direction;
-use crate::size::Size;
+use crate::properties::Properties;
 use crate::style::Style;
 
 /// A rectangle that may contain child containers: one node of the tree you
@@ -134,11 +133,8 @@ pub struct Container {
     /// How this container looks.
     style: Style,
 
-    /// The size this container asks for, per dimension.
-    size: Size,
-
-    /// The axis along which the children are placed.
-    direction: Direction,
+    /// How this container is sized and how it arranges its children.
+    properties: Properties,
 
     /// The child containers, in the order they are placed and drawn.
     children: Vec<Container>,
@@ -155,9 +151,9 @@ impl Container {
     ///   runtime. Names have no effect on layout and don't need to be unique,
     ///   though unique ones make errors easier to trace.
     /// - `style`: how the container looks.
-    /// - `size`: the width and height the container asks for.
-    /// - `direction`: the axis along which `children` are placed. It has no
-    ///   effect on a container without children.
+    /// - `properties`: how the container is sized, and the axis along which
+    ///   `children` are placed. The direction has no effect on a container
+    ///   without children.
     /// - `children`: the containers nested inside this one. Pass an empty
     ///   array, `[]`, for none. Anything that converts into a
     ///   `Vec<Container>` works, such as an array or a `Vec`.
@@ -165,15 +161,13 @@ impl Container {
     pub fn new(
         name: impl Into<Cow<'static, str>>,
         style: Style,
-        size: Size,
-        direction: Direction,
+        properties: Properties,
         children: impl Into<Vec<Container>>,
     ) -> Self {
         Self {
             name: name.into(),
             style,
-            size,
-            direction,
+            properties,
             children: children.into(),
         }
     }
@@ -188,14 +182,9 @@ impl Container {
         self.style
     }
 
-    /// Returns the size the container asks for.
-    pub(crate) const fn size(&self) -> Size {
-        self.size
-    }
-
-    /// Returns the axis along which the children are placed.
-    pub(crate) const fn direction(&self) -> Direction {
-        self.direction
+    /// Returns the container's properties.
+    pub(crate) const fn properties(&self) -> Properties {
+        self.properties
     }
 
     /// Returns the child containers, in the order they are placed and drawn.
