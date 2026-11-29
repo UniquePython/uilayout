@@ -43,30 +43,27 @@ use crate::layout_error::LayoutError;
 /// # Examples
 ///
 /// ```
-/// use uilayout::{Color, Container, Direction, DrawCommand, Scene, Size, SizeKind, Style};
+/// use uilayout::{Color, Container, Direction, DrawCommand, Properties, Scene, Size, SizeKind, Style};
 ///
 /// let mut scene = Scene::new(800, 600);
 ///
 /// scene.declare(Container::new(
 ///     "root",
 ///     Style::new(Color::WHITE),
-///     Size::grow(),
-///     Direction::Vertical,
+///     Properties::new(Size::grow(), Direction::Vertical),
 ///     [
 ///         // A 64-unit-tall header that spans the full width.
 ///         Container::new(
 ///             "header",
 ///             Style::new(Color::BLUE),
-///             Size::new(SizeKind::Grow, 64),
-///             Direction::Horizontal,
+///             Properties::new(Size::new(SizeKind::Grow, 64), Direction::Horizontal),
 ///             [],
 ///         ),
 ///         // The body takes whatever height is left.
 ///         Container::new(
 ///             "body",
 ///             Style::default(),
-///             Size::grow(),
-///             Direction::Horizontal,
+///             Properties::new(Size::grow(), Direction::Horizontal),
 ///             [],
 ///         ),
 ///     ],

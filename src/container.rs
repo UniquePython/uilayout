@@ -15,8 +15,9 @@ use crate::style::Style;
 ///
 /// # How children are laid out
 ///
-/// A container's [`Direction`] picks its **main axis**. Its children are
-/// placed one after another along that axis, in the order they were given.
+/// A container's [`Direction`](crate::Direction), set through its
+/// [`Properties`](crate::Properties), picks its **main axis**. Its children
+/// are placed one after another along that axis, in the order they were given.
 ///
 /// - **Main axis:** every child with a [`Constant`](crate::SizeKind::Constant)
 ///   size takes what it asked for. The space left over is split evenly among
@@ -49,39 +50,34 @@ use crate::style::Style;
 /// A page with a header, and a body split into a sidebar and a content area:
 ///
 /// ```
-/// use uilayout::{Color, Container, Direction, DrawCommand, Scene, Size, SizeKind, Style};
+/// use uilayout::{Color, Container, Direction, DrawCommand, Properties, Scene, Size, SizeKind, Style};
 ///
 /// let page = Container::new(
 ///     "page",
 ///     Style::default(),
-///     Size::grow(),
-///     Direction::Vertical,
+///     Properties::new(Size::grow(), Direction::Vertical),
 ///     [
 ///         Container::new(
 ///             "header",
 ///             Style::new(Color::BLUE),
-///             Size::new(SizeKind::Grow, 40),
-///             Direction::Horizontal,
+///             Properties::new(Size::new(SizeKind::Grow, 40), Direction::Horizontal),
 ///             [],
 ///         ),
 ///         Container::new(
 ///             "body",
 ///             Style::default(),
-///             Size::grow(),
-///             Direction::Horizontal,
+///             Properties::new(Size::grow(), Direction::Horizontal),
 ///             [
 ///                 Container::new(
 ///                     "sidebar",
 ///                     Style::new(Color::BLACK),
-///                     Size::new(200, SizeKind::Grow),
-///                     Direction::Vertical,
+///                     Properties::new(Size::new(200, SizeKind::Grow), Direction::Vertical),
 ///                     [],
 ///                 ),
 ///                 Container::new(
 ///                     "content",
 ///                     Style::new(Color::WHITE),
-///                     Size::grow(),
-///                     Direction::Vertical,
+///                     Properties::new(Size::grow(), Direction::Vertical),
 ///                     [],
 ///                 ),
 ///             ],
@@ -104,21 +100,20 @@ use crate::style::Style;
 /// Names can be built at runtime, and children can come from a `Vec`:
 ///
 /// ```
-/// use uilayout::{Container, Direction, Size, SizeKind, Style};
+/// use uilayout::{Container, Direction, Properties, Size, SizeKind, Style};
 ///
 /// let rows: Vec<Container> = (0..3)
 ///     .map(|i| {
 ///         Container::new(
 ///             format!("row-{i}"),
 ///             Style::default(),
-///             Size::new(SizeKind::Grow, 20),
-///             Direction::Horizontal,
+///             Properties::new(Size::new(SizeKind::Grow, 20), Direction::Horizontal),
 ///             [],
 ///         )
 ///     })
 ///     .collect();
 ///
-/// let list = Container::new("list", Style::default(), Size::grow(), Direction::Vertical, rows);
+/// let list = Container::new("list", Style::default(), Properties::new(Size::grow(), Direction::Vertical), rows);
 /// ```
 ///
 /// # Deep nesting

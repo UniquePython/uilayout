@@ -30,7 +30,7 @@ use crate::axis::Axis;
 /// # Examples
 ///
 /// ```
-/// use uilayout::{Axis, Container, Direction, LayoutError, Scene, Size, SizeKind, Style};
+/// use uilayout::{Axis, Container, Direction, LayoutError, Properties, Scene, Size, SizeKind, Style};
 ///
 /// let mut scene = Scene::new(100, 100);
 ///
@@ -38,8 +38,7 @@ use crate::axis::Axis;
 /// scene.declare(Container::new(
 ///     "root",
 ///     Style::default(),
-///     Size::new(200, SizeKind::Grow),
-///     Direction::Horizontal,
+///     Properties::new(Size::new(200, SizeKind::Grow), Direction::Horizontal),
 ///     [],
 /// ));
 ///

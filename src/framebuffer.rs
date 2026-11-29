@@ -49,14 +49,13 @@ const BYTES_PER_PIXEL: usize = 4;
 /// # Examples
 ///
 /// ```
-/// use uilayout::{Color, Container, Direction, Framebuffer, Scene, Size, Style};
+/// use uilayout::{Color, Container, Direction, Framebuffer, Properties, Scene, Size, Style};
 ///
 /// let mut scene = Scene::new(4, 2);
 /// scene.declare(Container::new(
 ///     "root",
 ///     Style::new(Color::RED),
-///     Size::grow(),
-///     Direction::Horizontal,
+///     Properties::new(Size::grow(), Direction::Horizontal),
 ///     [],
 /// ));
 ///
@@ -172,14 +171,13 @@ impl Framebuffer {
     /// Blending a half-transparent black over opaque white gives mid-grey:
     ///
     /// ```
-    /// use uilayout::{Color, Container, Direction, Framebuffer, Scene, Size, Style};
+    /// use uilayout::{Color, Container, Direction, Framebuffer, Properties, Scene, Size, Style};
     ///
     /// let mut scene = Scene::new(1, 1);
     /// scene.declare(Container::new(
     ///     "shade",
     ///     Style::new(Color::new(0, 0, 0, 128)),
-    ///     Size::grow(),
-    ///     Direction::Horizontal,
+    ///     Properties::new(Size::grow(), Direction::Horizontal),
     ///     [],
     /// ));
     ///
@@ -193,14 +191,13 @@ impl Framebuffer {
     /// A buffer smaller than the scene simply shows the part that fits:
     ///
     /// ```
-    /// use uilayout::{Color, Container, Direction, Framebuffer, Scene, Size, Style};
+    /// use uilayout::{Color, Container, Direction, Framebuffer, Properties, Scene, Size, Style};
     ///
     /// let mut scene = Scene::new(4, 4);
     /// scene.declare(Container::new(
     ///     "root",
     ///     Style::new(Color::RED),
-    ///     Size::grow(),
-    ///     Direction::Horizontal,
+    ///     Properties::new(Size::grow(), Direction::Horizontal),
     ///     [],
     /// ));
     ///

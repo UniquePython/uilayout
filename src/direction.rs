@@ -14,18 +14,17 @@ use crate::axis::Axis;
 /// # Examples
 ///
 /// ```
-/// use uilayout::{Container, Direction, Size, Style};
+/// use uilayout::{Container, Direction, Properties, Size, Style};
 ///
 /// // Three boxes side by side, each 100 units wide.
 /// let row = Container::new(
 ///     "row",
 ///     Style::default(),
-///     Size::grow(),
-///     Direction::Horizontal,
+///     Properties::new(Size::grow(), Direction::Horizontal),
 ///     [
-///         Container::new("a", Style::default(), Size::new(100, uilayout::SizeKind::Grow), Direction::Vertical, []),
-///         Container::new("b", Style::default(), Size::new(100, uilayout::SizeKind::Grow), Direction::Vertical, []),
-///         Container::new("c", Style::default(), Size::new(100, uilayout::SizeKind::Grow), Direction::Vertical, []),
+///         Container::new("a", Style::default(), Properties::new(Size::new(100, uilayout::SizeKind::Grow), Direction::Vertical), []),
+///         Container::new("b", Style::default(), Properties::new(Size::new(100, uilayout::SizeKind::Grow), Direction::Vertical), []),
+///         Container::new("c", Style::default(), Properties::new(Size::new(100, uilayout::SizeKind::Grow), Direction::Vertical), []),
 ///     ],
 /// );
 /// ```

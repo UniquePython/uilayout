@@ -30,14 +30,13 @@ use crate::color::Color;
 /// # Examples
 ///
 /// ```
-/// use uilayout::{Color, Container, Direction, DrawCommand, Scene, Size, Style};
+/// use uilayout::{Color, Container, Direction, DrawCommand, Properties, Scene, Size, Style};
 ///
 /// let mut scene = Scene::new(100, 50);
 /// scene.declare(Container::new(
 ///     "root",
 ///     Style::new(Color::WHITE),
-///     Size::grow(),
-///     Direction::Horizontal,
+///     Properties::new(Size::grow(), Direction::Horizontal),
 ///     [],
 /// ));
 ///

@@ -28,21 +28,18 @@
 //! scene.declare(Container::new(
 //!     "page",
 //!     Style::new(Color::WHITE),
-//!     Size::grow(),
-//!     Direction::Vertical,
+//!     Properties::new(Size::grow(), Direction::Vertical),
 //!     [
 //!         Container::new(
 //!             "header",
 //!             Style::new(Color::BLUE),
-//!             Size::new(SizeKind::Grow, 32),
-//!             Direction::Horizontal,
+//!             Properties::new(Size::new(SizeKind::Grow, 32), Direction::Horizontal),
 //!             [],
 //!         ),
 //!         Container::new(
 //!             "body",
 //!             Style::default(),
-//!             Size::grow(),
-//!             Direction::Horizontal,
+//!             Properties::new(Size::grow(), Direction::Horizontal),
 //!             [],
 //!         ),
 //!     ],

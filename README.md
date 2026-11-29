@@ -36,54 +36,46 @@ let mut scene = Scene::new(640, 400);
 scene.declare(Container::new(
     "page",
     Style::new(Color::opaque(24, 24, 32)),
-    Size::grow(),
-    Direction::Vertical,
+    Properties::new(Size::grow(), Direction::Vertical),
     [
         Container::new(
             "header",
             Style::new(Color::opaque(40, 44, 60)),
-            Size::new(SizeKind::Grow, 48),
-            Direction::Horizontal,
+            Properties::new(Size::new(SizeKind::Grow, 48), Direction::Horizontal),
             [],
         ),
         Container::new(
             "body",
             Style::default(),
-            Size::grow(),
-            Direction::Horizontal,
+            Properties::new(Size::grow(), Direction::Horizontal),
             [
                 Container::new(
                     "sidebar",
                     Style::new(Color::opaque(52, 58, 80)),
-                    Size::new(160, SizeKind::Grow),
-                    Direction::Vertical,
+                    Properties::new(Size::new(160, SizeKind::Grow), Direction::Vertical),
                     [],
                 ),
                 Container::new(
                     "content",
                     Style::default(),
-                    Size::grow(),
-                    Direction::Horizontal,
+                    Properties::new(Size::grow(), Direction::Horizontal),
                     [
                         Container::new(
                             "card-1",
                             Style::new(Color::opaque(235, 100, 100)),
-                            Size::grow(),
-                            Direction::Vertical,
+                            Properties::new(Size::grow(), Direction::Vertical),
                             [],
                         ),
                         Container::new(
                             "card-2",
                             Style::new(Color::opaque(240, 180, 70)),
-                            Size::grow(),
-                            Direction::Vertical,
+                            Properties::new(Size::grow(), Direction::Vertical),
                             [],
                         ),
                         Container::new(
                             "card-3",
                             Style::new(Color::opaque(70, 190, 170)),
-                            Size::grow(),
-                            Direction::Vertical,
+                            Properties::new(Size::grow(), Direction::Vertical),
                             [],
                         ),
                     ],
