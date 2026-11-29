@@ -114,6 +114,7 @@ mod framebuffer;
 mod layout;
 mod layout_error;
 mod position;
+mod properties;
 mod scene;
 mod size;
 mod sizekind;
@@ -126,6 +127,7 @@ pub use direction::Direction;
 pub use draw_command::DrawCommand;
 pub use framebuffer::Framebuffer;
 pub use layout_error::LayoutError;
+pub use properties::Properties;
 pub use scene::Scene;
 pub use size::Size;
 pub use sizekind::SizeKind;
@@ -139,8 +141,8 @@ pub use style::Style;
 /// the same type.
 pub mod prelude {
     pub use crate::{
-        Axis, Color, Container, Direction, DrawCommand, Framebuffer, LayoutError, Scene, Size,
-        SizeKind, Style,
+        Axis, Color, Container, Direction, DrawCommand, Framebuffer, LayoutError, Properties,
+        Scene, Size, SizeKind, Style,
     };
 }
 
