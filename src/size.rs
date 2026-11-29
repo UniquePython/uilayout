@@ -1,5 +1,6 @@
 //! The size a container asks for.
 
+use crate::axis::Axis;
 use crate::sizekind::SizeKind;
 
 /// The size a [`Container`](crate::Container) *asks for*: a [`SizeKind`] for
@@ -55,6 +56,14 @@ impl Size {
     #[must_use]
     pub fn grow() -> Self {
         Self::new(SizeKind::Grow, SizeKind::Grow)
+    }
+
+    /// Returns what the container asks for along `axis`.
+    pub(crate) const fn along(&self, axis: Axis) -> SizeKind {
+        match axis {
+            Axis::Width => self.width,
+            Axis::Height => self.height,
+        }
     }
 
     /// Returns what the container asks for horizontally.

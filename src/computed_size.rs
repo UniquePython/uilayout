@@ -1,5 +1,7 @@
 //! A concrete width and height, after layout has resolved them.
 
+use crate::axis::Axis;
+
 /// A concrete width and height in layout units.
 ///
 /// [`Size`](crate::Size) describes what a container *asks for* (a constant or
@@ -24,6 +26,22 @@ impl ComputedSize {
     /// Creates a size from a width and a height.
     pub(crate) const fn new(width: usize, height: usize) -> Self {
         Self { width, height }
+    }
+
+    /// Builds a size from a main-axis length and a cross-axis length.
+    pub(crate) const fn from_axes(main_axis: Axis, main: usize, cross: usize) -> Self {
+        match main_axis {
+            Axis::Width => Self::new(main, cross),
+            Axis::Height => Self::new(cross, main),
+        }
+    }
+
+    /// Returns the length along `axis`.
+    pub(crate) const fn along(&self, axis: Axis) -> usize {
+        match axis {
+            Axis::Width => self.width,
+            Axis::Height => self.height,
+        }
     }
 
     /// Returns the horizontal extent.

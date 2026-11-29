@@ -28,6 +28,16 @@ pub enum Axis {
     Height,
 }
 
+impl Axis {
+    /// Returns the other axis.
+    pub(crate) const fn cross(self) -> Self {
+        match self {
+            Self::Width => Self::Height,
+            Self::Height => Self::Width,
+        }
+    }
+}
+
 /// Formats the axis as the lowercase word `"width"` or `"height"`.
 impl fmt::Display for Axis {
     /// Writes `"width"` for [`Axis::Width`] and `"height"` for [`Axis::Height`].

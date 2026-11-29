@@ -1,5 +1,7 @@
 //! The direction in which a container arranges its children.
 
+use crate::axis::Axis;
+
 /// The axis along which a [`Container`](crate::Container) lays out its children.
 ///
 /// This is the container's *main axis*. Children are placed one after another
@@ -38,4 +40,14 @@ pub enum Direction {
     ///
     /// The main axis is the height and the cross axis is the width.
     Vertical,
+}
+
+impl Direction {
+    /// Returns the axis along which children are placed.
+    pub(crate) const fn main_axis(self) -> Axis {
+        match self {
+            Self::Horizontal => Axis::Width,
+            Self::Vertical => Axis::Height,
+        }
+    }
 }

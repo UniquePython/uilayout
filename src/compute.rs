@@ -11,7 +11,6 @@ use std::borrow::Cow;
 use crate::axis::Axis;
 use crate::computed_size::ComputedSize;
 use crate::container::Container;
-use crate::direction::Direction;
 use crate::layout::Layout;
 use crate::layout_error::LayoutError;
 use crate::position::Position;
@@ -236,87 +235,40 @@ fn compute_container(
 
     let computed_size = ComputedSize::new(width, height);
 
-    let is_horizontal = matches!(container.direction(), Direction::Horizontal);
+    let main_axis = container.direction().main_axis();
+    let cross_axis = main_axis.cross();
 
-    let main_sizes: Vec<SizeKind> = if is_horizontal {
-        container
-            .children()
-            .iter()
-            .map(|child| child.size().width())
-            .collect()
-    } else {
-        container
-            .children()
-            .iter()
-            .map(|child| child.size().height())
-            .collect()
-    };
+    let main_sizes: Vec<SizeKind> = container
+        .children()
+        .iter()
+        .map(|child| child.size().along(main_axis))
+        .collect();
 
-    let main_available = if is_horizontal { width } else { height };
-    let cross_available = if is_horizontal { height } else { width };
-    let main_axis = if is_horizontal {
-        Axis::Width
-    } else {
-        Axis::Height
-    };
+    let main_available = computed_size.along(main_axis);
+    let cross_available = computed_size.along(cross_axis);
 
-    let main_resolved: Vec<usize> =
+    let main_resolved =
         distribute_main_axis(container.name(), main_axis, main_available, &main_sizes)?;
 
     let mut offset: usize = 0;
     let mut children_layouts: Vec<Layout> = Vec::with_capacity(container.children().len());
 
-    for (idx, child) in container.children().iter().enumerate() {
-        let resolved_main_size = main_resolved[idx];
-
-        let resolved_cross_size = match container.direction() {
-            Direction::Horizontal => resolve_dimension(child.size().height(), cross_available)
-                .map_err(|(required, available)| LayoutError::Overflow {
+    for (child, &resolved_main_size) in container.children().iter().zip(&main_resolved) {
+        let resolved_cross_size =
+            resolve_dimension(child.size().along(cross_axis), cross_available).map_err(
+                |(required, available)| LayoutError::Overflow {
                     name: child.name().clone(),
-                    axis: Axis::Height,
+                    axis: cross_axis,
                     required,
                     available,
-                })?,
-            Direction::Vertical => resolve_dimension(child.size().width(), cross_available)
-                .map_err(|(required, available)| LayoutError::Overflow {
-                    name: child.name().clone(),
-                    axis: Axis::Width,
-                    required,
-                    available,
-                })?,
-        };
+                },
+            )?;
 
-        let (child_width, child_height) = if is_horizontal {
-            (resolved_main_size, resolved_cross_size)
-        } else {
-            (resolved_cross_size, resolved_main_size)
-        };
-
-        let child_origin = if is_horizontal {
-            Position::new(
-                origin
-                    .x()
-                    .checked_add(offset)
-                    .ok_or(LayoutError::ArithmeticOverflow(
-                        "accumulating x position".into(),
-                    ))?,
-                origin.y(),
-            )
-        } else {
-            Position::new(
-                origin.x(),
-                origin
-                    .y()
-                    .checked_add(offset)
-                    .ok_or(LayoutError::ArithmeticOverflow(
-                        "accumulating y position".into(),
-                    ))?,
-            )
-        };
+        let child_origin = origin.advance(main_axis, offset)?;
 
         let child_layout = compute_container(
             child,
-            ComputedSize::new(child_width, child_height),
+            ComputedSize::from_axes(main_axis, resolved_main_size, resolved_cross_size),
             child_origin,
         )?;
 
